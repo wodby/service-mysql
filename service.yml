@@ -6,10 +6,14 @@ guidance: GUIDANCE.md
 scalable: false
 
 options:
-- version: '8.4'
-  tag: 8.4-r3
-  digest: sha256:002da6c4e7d987f4f01f389b2fccd53dc507b6bf3bd2b7d363a6f0c97b617186
+- version: '9.7'
+  tag: 9.7-r4
+  digest: sha256:4718daa5136fd12a2de5a94681812934d32948c94805440db848a16faaed7677
   default: true
+  eol: '2034-04-30T00:00:00+00:00'
+- version: '8.4'
+  tag: 8.4-r4
+  digest: sha256:553c53126b313dc67485fea68585b0bfc7baba594c133c588046b5490445fc80
   eol: '2032-04-30T00:00:00+00:00'
 endpoints:
 - name: mysql
@@ -142,6 +146,7 @@ backups:
     - 'filepath=/var/lib/mysql/backup.sql.gz'
   stream:
     optionVersions:
+    - '9.7'
     - '8.4'
     args:
     - make
@@ -252,6 +257,13 @@ workloads:
       mounts: extraVolumeMounts
 
 configs:
+- name: config
+  title: MySQL config
+  version: '9.7'
+  filepath: /etc/gotpl/my.cnf.tmpl
+  default:
+    source: image
+    filepath: /etc/gotpl/my.cnf.tmpl
 - name: config
   title: MySQL config
   version: '8.4'

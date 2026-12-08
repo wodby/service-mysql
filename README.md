@@ -1,6 +1,6 @@
 # MySQL service for Kubernetes on Wodby
 
-Run MySQL 8.4 LTS as a reusable, persistent database service with Wodby.
+Run MySQL 9.7 LTS and 8.4 LTS as a reusable, persistent database service with Wodby.
 
 This repository defines the Wodby service manifest and operational contract for MySQL.
 
@@ -19,7 +19,7 @@ This repository defines the Wodby service manifest and operational contract for 
 | --- | --- |
 | Service name | `mysql` |
 | Type | Database |
-| Versions | `8.4` by default |
+| Versions | `9.7` by default; `8.4` supported |
 | Workloads | `main` (StatefulSet), primary, one replica |
 | Containers | `mysql` using the Wodby image built from the official MySQL image |
 | Endpoint | MySQL TCP 3306 |
